@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hackathon Journey — Archive &amp; Credentials | Priyanshi</title>
+  <meta name="description" content="Explore Priyanshi's hackathon participation, verified certificates for Scratchathon and Hack-o-Ween, and registered upcoming competitions.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Persistent 3D WebGL Background Canvas -->
+  <div id="webgl-canvas-container" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Persistent Global Navigation -->
+  <header class="site-nav" role="banner">
+    <div class="nav-container">
+      <a href="/" class="brand-link" data-route="/" aria-label="Priyanshi Portfolio Homepage">
+        <span class="brand-badge" aria-hidden="true">P</span>
+        <div class="brand-meta">
+          <span class="brand-name">Priyanshi</span>
+          <span class="brand-role">B.Tech CSE (AI)</span>
+        </div>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link" data-route="/">Home</a></li>
+          <li><a href="/about" class="nav-link" data-route="/about">About</a></li>
+          <li><a href="/hackathons" class="nav-link active" data-route="/hackathons">Hackathons</a></li>
+          <li><a href="/featured" class="nav-link" data-route="/featured">Featured</a></li>
+          <li><a href="/contact" class="nav-link" data-route="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="/contact" class="nav-cta" data-route="/contact">Let's Connect</a>
+    </div>
+  </header>
+
+  <!-- Page Content Area -->
+  <div id="app-content">
+    <main class="page-view" role="main">
+      
+      <header class="page-header">
+        <span class="section-tag">Interactive Archive</span>
+        <h1 class="page-title">Hackathon Journey &amp; Credentials</h1>
+        <p class="page-subtitle">
+          Three completed hackathons, authentic verified certificates, and registered upcoming competitions. Documenting practical collaboration, problem-framing, and product communication.
+        </p>
+      </header>
+
+      <!-- SECTION 1: COMPLETED HACKATHONS -->
+      <section aria-labelledby="completed-title">
+        <h2 id="completed-title" class="hackathon-section-title">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>A. Completed Hackathons</span>
+        </h2>
+
+        <div class="hackathon-cards-grid">
+          
+          <!-- 1. Smart India Hackathon -->
+          <article class="hack-card">
+            <div>
+              <span class="hack-status-badge completed">Completed • College Finalist</span>
+              <h3 class="hack-card-title">Smart India Hackathon (SIH)</h3>
+              <div class="hack-team">Team: Outliers</div>
+              <p class="hack-desc">
+                Competed in the premier national innovation hackathon as part of Team Outliers, successfully clearing the rigorous internal college selection round at Newton School of Technology.
+              </p>
+            </div>
+            
+            <div>
+              <div class="hack-contributions">
+                <div class="contrib-label">My Contributions</div>
+                <div class="contrib-tags">
+                  <span class="contrib-tag">Research</span>
+                  <span class="contrib-tag">Problem Understanding</span>
+                  <span class="contrib-tag">Ideation</span>
+                  <span class="contrib-tag">PPT Preparation</span>
+                  <span class="contrib-tag">Presentation Design</span>
+                  <span class="contrib-tag">Pitching</span>
+                </div>
+              </div>
+              
+              <a href="/featured" class="btn-certificate" data-route="/featured" style="text-decoration: none;">
+                <span>View Featured Experience</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Scratchathon -->
+          <article class="hack-card">
+            <div>
+              <span class="hack-status-badge completed">Completed • Verified Certificate</span>
+              <h3 class="hack-card-title">Scratchathon</h3>
+              <div class="hack-team">Organised by Newton School of Technology</div>
+              <p class="hack-desc">
+                College-level hackathon organized by Newton School of Technology. Explored interactive logic, concept validation, and creative presentation structuring under sprint conditions.
+              </p>
+            </div>
+
+            <div>
+              <div class="hack-contributions">
+                <div class="contrib-label">My Contributions</div>
+                <div class="contrib-tags">
+                  <span class="contrib-tag">Research</span>
+                  <span class="contrib-tag">Idea Exploration</span>
+                  <span class="contrib-tag">Presentation Preparation</span>
+                  <span class="contrib-tag">PPT Designing</span>
+                  <span class="contrib-tag">Pitching</span>
+                </div>
+              </div>
+
+              <button class="btn-certificate" data-cert-target="scratchathon" type="button" aria-label="View Scratchathon Certificate in full resolution modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. Hack-o-Ween -->
+          <article class="hack-card">
+            <div>
+              <span class="hack-status-badge completed">Completed • Verified Certificate</span>
+              <h3 class="hack-card-title">Hack-o-Ween</h3>
+              <div class="hack-team">Team: Odyssey 2.0 • Overnight Hackathon</div>
+              <p class="hack-desc">
+                Overnight hackathon requiring rapid ideation, late-night collaborative problem-solving, slide deck structuring, and dawn stage pitching under tournament clock constraints.
+              </p>
+            </div>
+
+            <div>
+              <div class="hack-contributions">
+                <div class="contrib-label">My Contributions</div>
+                <div class="contrib-tags">
+                  <span class="contrib-tag">Research</span>
+                  <span class="contrib-tag">Brainstorming</span>
+                  <span class="contrib-tag">PPT Preparation</span>
+                  <span class="contrib-tag">Design-Related Work</span>
+                  <span class="contrib-tag">Pitching</span>
+                </div>
+              </div>
+
+              <button class="btn-certificate" data-cert-target="hackoween" type="button" aria-label="View Hack-o-Ween Certificate in full resolution modal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                <span>View Certificate</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECTION 2: REGISTERED UPCOMING HACKATHONS -->
+      <section aria-labelledby="upcoming-title" style="margin-top: var(--space-3xl);">
+        <h2 id="upcoming-title" class="hackathon-section-title">
+          <span class="status-dot" style="background-color: var(--accent-primary); box-shadow: 0 0 10px var(--accent-primary);" aria-hidden="true"></span>
+          <span>B. Upcoming Registered Hackathons</span>
+        </h2>
+
+        <div class="hackathon-cards-grid">
+          
+          <article class="hack-card upcoming">
+            <div>
+              <span class="hack-status-badge upcoming">Registered / Upcoming</span>
+              <h3 class="hack-card-title">Prasunex Innovathon 2026</h3>
+              <div class="hack-team">Status: Officially Registered</div>
+              <p class="hack-desc">
+                Registered and actively preparing for this upcoming innovation sprint focusing on multidimensional challenge statements and collaborative prototyping.
+              </p>
+            </div>
+            <div class="badge-item" style="margin-top: var(--space-md); border-color: rgba(108, 99, 255, 0.45);">
+              ✦ Registered / Upcoming 2026
+            </div>
+          </article>
+
+          <article class="hack-card upcoming">
+            <div>
+              <span class="hack-status-badge upcoming">Registered / Upcoming</span>
+              <h3 class="hack-card-title">CodeZen India 2026</h3>
+              <div class="hack-team">Status: Officially Registered</div>
+              <p class="hack-desc">
+                Registered for this national-level hackathon. Gearing up to contribute across problem research, concept communication, slide design, and solution exploration.
+              </p>
+            </div>
+            <div class="badge-item" style="margin-top: var(--space-md); border-color: rgba(108, 99, 255, 0.45);">
+              ✦ Registered / Upcoming 2026
+            </div>
+          </article>
+
+          <article class="hack-card upcoming">
+            <div>
+              <span class="hack-status-badge upcoming">Registered / Upcoming</span>
+              <h3 class="hack-card-title">VOYAGEHACK 4.0</h3>
+              <div class="hack-team">Status: Officially Registered</div>
+              <p class="hack-desc">
+                Registered for edition 4.0 of this competitive hackathon, preparing to synthesize user needs and articulate distinct product propositions.
+              </p>
+            </div>
+            <div class="badge-item" style="margin-top: var(--space-md); border-color: rgba(108, 99, 255, 0.45);">
+              ✦ Registered / Upcoming 2026
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SECTION 3: MY CONTRIBUTIONS ACROSS HACKATHONS -->
+      <section class="about-card col-12" style="margin-top: var(--space-3xl);" aria-labelledby="role-overview-title">
+        <div class="card-icon teal">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h2 id="role-overview-title" class="card-title" style="font-size: 1.6rem;">My Contributions Across Hackathons</h2>
+        <p class="card-desc" style="max-width: 880px; font-size: 1.05rem;">
+          My primary role has been research, ideation, design, and presentation rather than frontend or backend development. In fast-paced team sprints, I bridge the gap between technical ideas and human communication:
+        </p>
+        
+        <div class="badge-list" style="margin-top: var(--space-lg);">
+          <span class="badge-item highlight">Research</span>
+          <span class="badge-item highlight">Problem statement analysis</span>
+          <span class="badge-item">User needs understanding</span>
+          <span class="badge-item">Ideation</span>
+          <span class="badge-item">Solution exploration</span>
+          <span class="badge-item highlight">Presentation design</span>
+          <span class="badge-item">PPT preparation</span>
+          <span class="badge-item highlight">Pitching</span>
+          <span class="badge-item">Communicating product ideas</span>
+        </div>
+      </section>
+
+      <!-- ACCESSIBLE CERTIFICATE MODAL CONTAINER (ALSO MANAGED DYNAMICALLY BY JS) -->
+      <div id="cert-modal" class="certificate-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-cert-title">
+        <div class="modal-content-box">
+          <div class="modal-header">
+            <div class="modal-title-group">
+              <h3 id="modal-cert-title" class="modal-cert-title">Certificate</h3>
+              <span id="modal-cert-meta" class="modal-cert-meta">Verified Credential</span>
+              <span id="modal-cert-authority" class="modal-cert-authority"></span>
+            </div>
+            <div class="modal-controls">
+              <button id="modal-zoom-btn" class="modal-zoom-btn" type="button" aria-label="Toggle zoom">Zoom 1.5x</button>
+              <button id="modal-close-btn" class="modal-close-btn" aria-label="Close certificate viewer">✕</button>
+            </div>
+          </div>
+          <div class="modal-img-container">
+            <img id="modal-cert-img" src="" alt="Hackathon Certificate preview">
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-content">
+        <p class="footer-text">© 2026 Priyanshi • Designed &amp; Developed with Purpose</p>
+        <span class="footer-status">B.Tech CSE (AI) • Newton School of Technology</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/webgl-scene.js"></script>
+  <script src="/assets/js/home-3d.js"></script>
+  <script src="/assets/js/modal-certificate.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

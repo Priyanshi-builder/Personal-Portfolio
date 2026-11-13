@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyanshi — Creative 3D Portfolio | B.Tech CSE (AI)</title>
+  <meta name="description" content="Personal 3D portfolio of Priyanshi, B.Tech CSE (AI) student at Newton School of Technology, Rishihood University. Exploring technology, AI, business, and creative design.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Persistent 3D WebGL Background Canvas -->
+  <div id="webgl-canvas-container" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Persistent Global Navigation -->
+  <header class="site-nav" role="banner">
+    <div class="nav-container">
+      <a href="/" class="brand-link" data-route="/" aria-label="Priyanshi Portfolio Homepage">
+        <span class="brand-badge" aria-hidden="true">P</span>
+        <div class="brand-meta">
+          <span class="brand-name">Priyanshi</span>
+          <span class="brand-role">B.Tech CSE (AI)</span>
+        </div>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link active" data-route="/">Home</a></li>
+          <li><a href="/about" class="nav-link" data-route="/about">About</a></li>
+          <li><a href="/hackathons" class="nav-link" data-route="/hackathons">Hackathons</a></li>
+          <li><a href="/featured" class="nav-link" data-route="/featured">Featured</a></li>
+          <li><a href="/contact" class="nav-link" data-route="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="/contact" class="nav-cta" data-route="/contact">Let's Connect</a>
+    </div>
+  </header>
+
+  <!-- Page Content Area -->
+  <div id="app-content">
+    <main class="page-view" role="main">
+      
+      <!-- HERO GRID -->
+      <section class="hero-grid" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <div class="hero-status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Batch 2026 • Newton School of Technology • Rishihood University</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-headline">
+            Exploring AI, Code &amp; <span class="gradient-text">Creative Design</span>
+          </h1>
+
+          <p class="hero-intro-text">
+            I'm a B.Tech CSE (AI) student at Newton School of Technology, Rishihood University, currently exploring the intersection of technology, AI, business, and creativity.
+            <br><br>
+            I've participated in three hackathons.
+            <br><br>
+            I'm at the beginning of my journey, learning, experimenting, building practical skills, and discovering my interests through real-world experiences.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="/about" class="btn-primary" data-route="/about">
+              <span>Explore Portfolio</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="/hackathons" class="btn-secondary" data-route="/hackathons">
+              <span>Hackathon Journey</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D HERO STAGE WITH LAYERED PORTRAIT & SPECULAR GLARE -->
+        <div class="hero-stage" aria-label="Interactive 3D portrait presentation">
+          <div class="portrait-3d-wrapper" id="hero-portrait">
+            <div class="portrait-ambient-glow" aria-hidden="true"></div>
+            
+            <!-- 3D Orbital Micro-Badges -->
+            <div class="portrait-orbit-badge orbit-badge-1" aria-hidden="true">✦ B.Tech CSE (AI)</div>
+            <div class="portrait-orbit-badge orbit-badge-2" aria-hidden="true">✦ 3 Hackathons</div>
+
+            <div class="corner-accent corner-tl" aria-hidden="true"></div>
+            <div class="corner-accent corner-br" aria-hidden="true"></div>
+
+            <div class="portrait-glass-frame">
+              <div class="portrait-glare" aria-hidden="true"></div>
+              <img 
+                src="/assets/images/priyanshi-portrait.jpg" 
+                alt="Portrait of Priyanshi working on her laptop at Newton School of Technology" 
+                class="portrait-img"
+              >
+            </div>
+
+            <div class="portrait-floating-tag">
+              <div>
+                <div class="portrait-tag-title">Priyanshi</div>
+                <div class="portrait-tag-sub">Rishihood University</div>
+              </div>
+              <span class="badge-item highlight" style="margin-top: 0; padding: 4px 10px; font-size: 0.72rem;">AI Student</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KINETIC KEYWORDS SECTION -->
+      <section class="keywords-container" aria-labelledby="keywords-title">
+        <div class="keywords-header">
+          <span class="section-tag">Interactive Pillars</span>
+          <h2 id="keywords-title">Core Dimensions of My Journey</h2>
+          <p class="page-subtitle" style="margin: 0 auto;">Hover or click any keyword to reveal how I connect technical fundamentals with creative execution.</p>
+        </div>
+
+        <div class="keywords-grid" role="group" aria-label="Interactive portfolio keywords">
+          <button class="keyword-pill" data-keyword="Technology" type="button">Technology</button>
+          <button class="keyword-pill" data-keyword="AI" type="button">AI</button>
+          <button class="keyword-pill" data-keyword="Creativity" type="button">Creativity</button>
+          <button class="keyword-pill" data-keyword="Business" type="button">Business</button>
+          <button class="keyword-pill" data-keyword="Curiosity" type="button">Curiosity</button>
+          <button class="keyword-pill" data-keyword="Exploration" type="button">Exploration</button>
+          <button class="keyword-pill" data-keyword="Learning" type="button">Learning</button>
+          <button class="keyword-pill" data-keyword="Building" type="button">Building</button>
+          <button class="keyword-pill" data-keyword="Problem-Solving" type="button">Problem-Solving</button>
+        </div>
+
+        <!-- Dynamic Keyword Reveal Box -->
+        <div id="keyword-reveal" class="keyword-reveal-box" role="region" aria-live="polite">
+          <div class="keyword-reveal-header">
+            <div>
+              <span id="reveal-tag" class="section-tag violet" style="margin-bottom: 4px;">Pillar Insight</span>
+              <h3 id="reveal-title" class="keyword-reveal-title">Select a Keyword</h3>
+            </div>
+            <button id="reveal-close" class="keyword-reveal-close" aria-label="Close insight">✕</button>
+          </div>
+          <p id="reveal-quote" class="keyword-reveal-quote"></p>
+          <p id="reveal-body" class="keyword-reveal-body"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-content">
+        <p class="footer-text">© 2026 Priyanshi • Designed &amp; Developed with Purpose</p>
+        <span class="footer-status">B.Tech CSE (AI) • Newton School of Technology</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/webgl-scene.js"></script>
+  <script src="/assets/js/home-3d.js"></script>
+  <script src="/assets/js/modal-certificate.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

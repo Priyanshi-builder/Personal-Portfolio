@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let's Connect — Priyanshi | B.Tech CSE (AI)</title>
+  <meta name="description" content="Connect and collaborate with Priyanshi, B.Tech CSE (AI) student at Newton School of Technology, Rishihood University.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Persistent 3D WebGL Background Canvas -->
+  <div id="webgl-canvas-container" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Persistent Global Navigation -->
+  <header class="site-nav" role="banner">
+    <div class="nav-container">
+      <a href="/" class="brand-link" data-route="/" aria-label="Priyanshi Portfolio Homepage">
+        <span class="brand-badge" aria-hidden="true">P</span>
+        <div class="brand-meta">
+          <span class="brand-name">Priyanshi</span>
+          <span class="brand-role">B.Tech CSE (AI)</span>
+        </div>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link" data-route="/">Home</a></li>
+          <li><a href="/about" class="nav-link" data-route="/about">About</a></li>
+          <li><a href="/hackathons" class="nav-link" data-route="/hackathons">Hackathons</a></li>
+          <li><a href="/featured" class="nav-link" data-route="/featured">Featured</a></li>
+          <li><a href="/contact" class="nav-link active" data-route="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="/contact" class="nav-cta" data-route="/contact">Let's Connect</a>
+    </div>
+  </header>
+
+  <!-- Page Content Area -->
+  <div id="app-content">
+    <main class="page-view" role="main">
+      
+      <div class="contact-container">
+        
+        <!-- Left: Verified Contact Information -->
+        <div class="contact-card">
+          <span class="section-tag">Reach Out &amp; Build</span>
+          <h1 class="contact-heading">LET'S CONNECT</h1>
+          <div class="contact-name">Priyanshi</div>
+          <p class="contact-sub">
+            B.Tech CSE (AI) Student | Newton School of Technology, Rishihood University
+            <br>
+            <span style="color: var(--accent-secondary); font-size: 0.95rem; font-family: var(--font-mono); display: inline-block; margin-top: 6px;">Curious Learner • Aspiring Builder • Creative Thinker</span>
+          </p>
+
+          <!-- Verified Channels -->
+          <div class="social-cards-list">
+            
+            <!-- LinkedIn -->
+            <div class="social-item">
+              <a href="https://www.linkedin.com/in/priyanshi-7822a9423/" target="_blank" rel="noopener noreferrer" class="social-left" style="text-decoration: none; color: inherit;">
+                <div class="social-icon-box" style="border-color: rgba(108, 99, 255, 0.4); color: var(--accent-primary-light);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </div>
+                <div>
+                  <div class="social-label">LinkedIn</div>
+                  <div class="social-handle">in/priyanshi-7822a9423</div>
+                </div>
+              </a>
+              <button class="copy-btn" data-copy-target="https://www.linkedin.com/in/priyanshi-7822a9423/" type="button" aria-label="Copy LinkedIn URL">
+                Copy Link
+              </button>
+            </div>
+
+            <!-- GitHub -->
+            <div class="social-item teal">
+              <a href="https://github.com/Priyanshi-builder" target="_blank" rel="noopener noreferrer" class="social-left" style="text-decoration: none; color: inherit;">
+                <div class="social-icon-box" style="border-color: rgba(0, 212, 177, 0.4); color: var(--accent-secondary);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </div>
+                <div>
+                  <div class="social-label">GitHub</div>
+                  <div class="social-handle">github.com/Priyanshi-builder</div>
+                </div>
+              </a>
+              <button class="copy-btn" data-copy-target="https://github.com/Priyanshi-builder" type="button" aria-label="Copy GitHub URL">
+                Copy Link
+              </button>
+            </div>
+
+          </div>
+
+          <div class="closing-quote-box">
+            <p class="closing-quote">
+              "Let's connect, collaborate, and build something meaningful."
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Interactive 3D Spatial Geometry Widget -->
+        <div class="contact-interactive-visual" aria-hidden="true">
+          <div class="contact-cube-wrapper">
+            <div class="spatial-ring"></div>
+            <div class="spatial-ring-2"></div>
+            <div class="spatial-core"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-content">
+        <p class="footer-text">© 2026 Priyanshi • Designed &amp; Developed with Purpose</p>
+        <span class="footer-status">B.Tech CSE (AI) • Newton School of Technology</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/webgl-scene.js"></script>
+  <script src="/assets/js/home-3d.js"></script>
+  <script src="/assets/js/modal-certificate.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

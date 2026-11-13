@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Priyanshi — Background, Traits &amp; Growth | B.Tech CSE (AI)</title>
+  <meta name="description" content="Discover Priyanshi's academic background at Newton School of Technology, technical foundations, design passions, and growth mindset.">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Persistent 3D WebGL Background Canvas -->
+  <div id="webgl-canvas-container" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Persistent Global Navigation -->
+  <header class="site-nav" role="banner">
+    <div class="nav-container">
+      <a href="/" class="brand-link" data-route="/" aria-label="Priyanshi Portfolio Homepage">
+        <span class="brand-badge" aria-hidden="true">P</span>
+        <div class="brand-meta">
+          <span class="brand-name">Priyanshi</span>
+          <span class="brand-role">B.Tech CSE (AI)</span>
+        </div>
+      </a>
+
+      <button id="mobile-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-menu" role="navigation" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link" data-route="/">Home</a></li>
+          <li><a href="/about" class="nav-link active" data-route="/about">About</a></li>
+          <li><a href="/hackathons" class="nav-link" data-route="/hackathons">Hackathons</a></li>
+          <li><a href="/featured" class="nav-link" data-route="/featured">Featured</a></li>
+          <li><a href="/contact" class="nav-link" data-route="/contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="/contact" class="nav-cta" data-route="/contact">Let's Connect</a>
+    </div>
+  </header>
+
+  <!-- Page Content Area -->
+  <div id="app-content">
+    <main class="page-view" role="main">
+      
+      <header class="page-header">
+        <span class="section-tag">Academic &amp; Personal Profile</span>
+        <h1 class="page-title">Curious Learner, Multidisciplinary Thinker</h1>
+        <p class="page-subtitle">
+          I am a first-year student building solid computing foundations while connecting technical knowledge with human-centered design, business logic, and continuous self-growth.
+        </p>
+      </header>
+
+      <div class="about-grid">
+        
+        <!-- Academic Background Card -->
+        <article class="about-card col-8">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h2 class="card-title">Academic Background</h2>
+          <p class="card-desc">
+            First-year B.Tech student pursuing <strong>Computer Science &amp; Engineering (AI)</strong> at <strong>Newton School of Technology, Rishihood University</strong>, 2026 batch.
+            <br><br>
+            Currently developing foundational computer science knowledge and exploring different technical domains through practical learning, hands-on coursework, and real-world collaboration.
+          </p>
+          <div class="badge-list">
+            <span class="badge-item highlight">B.Tech CSE (AI)</span>
+            <span class="badge-item">2026 Batch</span>
+            <span class="badge-item">Newton School of Technology</span>
+            <span class="badge-item">Rishihood University</span>
+            <span class="badge-item">Practical Learning Focus</span>
+          </div>
+        </article>
+
+        <!-- Learning Philosophy Card -->
+        <article class="about-card col-4">
+          <div class="card-icon teal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h2 class="card-title">My Learning Philosophy</h2>
+          <p class="card-desc">
+            A self-reinforcing iterative loop connecting concept study with direct experimentation:
+          </p>
+          <div class="philosophy-strip" style="flex-direction: column; gap: 8px;">
+            <div class="philo-step active-step" style="width: 100%;">
+              <div class="philo-step-num">STAGE 01</div>
+              <div class="philo-step-name">Learn</div>
+            </div>
+            <div class="philo-arrow" style="transform: rotate(90deg); margin: -4px 0;">↓</div>
+            <div class="philo-step" style="width: 100%;">
+              <div class="philo-step-num">STAGE 02</div>
+              <div class="philo-step-name">Apply</div>
+            </div>
+            <div class="philo-arrow" style="transform: rotate(90deg); margin: -4px 0;">↓</div>
+            <div class="philo-step active-step" style="width: 100%;">
+              <div class="philo-step-num">STAGE 03</div>
+              <div class="philo-step-name">Experiment</div>
+            </div>
+            <div class="philo-arrow" style="transform: rotate(90deg); margin: -4px 0;">↓</div>
+            <div class="philo-step" style="width: 100%;">
+              <div class="philo-step-num">STAGE 04</div>
+              <div class="philo-step-name">Grow</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Personality & Learning Approach -->
+        <article class="about-card col-6">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h2 class="card-title">Personality &amp; Learning Approach</h2>
+          <p class="card-desc">
+            I consider myself curious, ambitious, creative, and explorative. I enjoy understanding how things work, questioning ideas, exploring unfamiliar concepts, and experimenting with different approaches.
+          </p>
+          <div class="badge-list">
+            <span class="badge-item highlight">Curiosity</span>
+            <span class="badge-item highlight">Creativity</span>
+            <span class="badge-item">Analytical Thinking</span>
+            <span class="badge-item">Continuous Learning</span>
+            <span class="badge-item">Self-Awareness</span>
+            <span class="badge-item">Collaboration</span>
+            <span class="badge-item">Experimentation</span>
+          </div>
+        </article>
+
+        <!-- Areas I Am Improving -->
+        <article class="about-card col-6">
+          <div class="card-icon teal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+          </div>
+          <h2 class="card-title">Areas I Am Improving</h2>
+          <p class="card-desc">
+            True growth begins with honest self-awareness. I treat these capabilities as my active, ongoing development areas:
+          </p>
+          <ul class="growth-list">
+            <li class="growth-item">
+              <span class="growth-badge">Execution</span>
+              <span class="card-desc" style="font-size: 0.92rem;"><strong>Consistency and execution</strong> — cultivating daily momentum and disciplined follow-through.</span>
+            </li>
+            <li class="growth-item">
+              <span class="growth-badge">Clarity</span>
+              <span class="card-desc" style="font-size: 0.92rem;"><strong>Clear communication</strong> — articulating technical, structural, and design thoughts with precision.</span>
+            </li>
+            <li class="growth-item">
+              <span class="growth-badge">Decisions</span>
+              <span class="card-desc" style="font-size: 0.92rem;"><strong>Decision-making</strong> — making crisp, timely choices and proactively avoiding overanalysis.</span>
+            </li>
+            <li class="growth-item">
+              <span class="growth-badge">Practice</span>
+              <span class="card-desc" style="font-size: 0.92rem;"><strong>Practical implementation</strong> — translating conceptual ideas into robust, working code.</span>
+            </li>
+            <li class="growth-item">
+              <span class="growth-badge">Confidence</span>
+              <span class="card-desc" style="font-size: 0.92rem;"><strong>Technical confidence</strong> — expanding hands-on programming depth and engineering fluency.</span>
+            </li>
+            <li class="growth-item">
+              <span class="growth-badge">Reasoning</span>
+              <span class="card-desc" style="font-size: 0.92rem;"><strong>Problem-solving</strong> — refining logical decomposition and systematic debugging stamina.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Technical Knowledge -->
+        <article class="about-card col-12">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h2 class="card-title">Technical Knowledge (Honest Baseline)</h2>
+          <p class="card-desc" style="max-width: 860px;">
+            I believe in clear, grounded transparency about where I stand. I do not exaggerate my proficiency—I am actively expanding my understanding of JavaScript, frameworks, databases, APIs, backend development, and emerging architectures:
+          </p>
+          <div class="badge-list" style="margin-top: var(--space-lg);">
+            <span class="badge-item highlight">Python — beginner</span>
+            <span class="badge-item highlight">HTML — basic understanding</span>
+            <span class="badge-item">Computer Science — foundational learning</span>
+            <span class="badge-item">Git &amp; GitHub — beginner</span>
+            <span class="badge-item">Web Development — exploring</span>
+            <span class="badge-item">Artificial Intelligence — exploring</span>
+            <span class="badge-item">Software Development — learning development workflows</span>
+            <span class="badge-item">UI/UX — interested in interface and experience design</span>
+            <span class="badge-item">Problem-Solving — developing logical thinking</span>
+          </div>
+        </article>
+
+        <!-- Creative Interests -->
+        <article class="about-card col-6">
+          <div class="card-icon teal">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h2 class="card-title">Creative Interests</h2>
+          <p class="card-desc">
+            Visual presentation and human-centric craft are central to how I approach every digital challenge:
+          </p>
+          <div class="badge-list">
+            <span class="badge-item">Graphic and visual design</span>
+            <span class="badge-item highlight">Presentation design</span>
+            <span class="badge-item highlight">UI/UX</span>
+            <span class="badge-item">Interface development</span>
+            <span class="badge-item">Sketching</span>
+            <span class="badge-item">Creative experimentation</span>
+            <span class="badge-item">Product design</span>
+          </div>
+        </article>
+
+        <!-- Extracurricular Interests -->
+        <article class="about-card col-6">
+          <div class="card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h2 class="card-title">Extracurricular Interests</h2>
+          <p class="card-desc">
+            Cultivating holistic balance, team camaraderie, self-reflection, and understanding how people think and behave:
+          </p>
+          <div class="badge-list">
+            <span class="badge-item highlight">Hackathons</span>
+            <span class="badge-item">Collaborative projects</span>
+            <span class="badge-item">College events</span>
+            <span class="badge-item">Sports</span>
+            <span class="badge-item">Yoga</span>
+            <span class="badge-item">Spirituality</span>
+            <span class="badge-item">Self-development</span>
+            <span class="badge-item">Understanding human behaviour</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-content">
+        <p class="footer-text">© 2026 Priyanshi • Designed &amp; Developed with Purpose</p>
+        <span class="footer-status">B.Tech CSE (AI) • Newton School of Technology</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/webgl-scene.js"></script>
+  <script src="/assets/js/home-3d.js"></script>
+  <script src="/assets/js/modal-certificate.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
