@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Featured Hackathon Experiences — SIH &amp; Hack-o-Ween | Priyanshi</title>
-  <meta name="description" content="In-depth breakdown of Priyanshi's two featured hackathon initiatives: Smart India Hackathon (Team Outliers) and Hack-o-Ween (Team Odyssey 2.0).">
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Featured Experiences — Smart India Hackathon &amp; Hack-o-Ween In-Depth | Priyanshi</title>
+  <meta name="description" content="Editorial deep-dives into Priyanshi's two landmark hackathon experiences: Team Outliers in Smart India Hackathon and the 12-hour overnight Hack-o-Ween sprint with Team Odyssey 2.0.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
 </head>
 <body>
-
-  <!-- Top Reading Progress Indicator -->
-  <div id="reading-progress" aria-hidden="true"></div>
 
   <!-- Persistent 3D WebGL Background Canvas -->
   <div id="webgl-canvas-container" aria-hidden="true">
@@ -22,7 +24,7 @@
   <!-- Persistent Global Navigation -->
   <header class="site-nav" role="banner">
     <div class="nav-container">
-      <a href="/" class="brand-link" data-route="/" aria-label="Priyanshi Portfolio Homepage">
+      <a href="../index.html" class="brand-link" data-route="/" aria-label="Priyanshi Portfolio Homepage">
         <span class="brand-badge" aria-hidden="true">P</span>
         <div class="brand-meta">
           <span class="brand-name">Priyanshi</span>
@@ -31,7 +33,7 @@
       </a>
 
       <button id="mobile-toggle" class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -40,15 +42,24 @@
 
       <nav id="nav-menu" role="navigation" aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li><a href="/" class="nav-link" data-route="/">Home</a></li>
-          <li><a href="/about" class="nav-link" data-route="/about">About</a></li>
-          <li><a href="/hackathons" class="nav-link" data-route="/hackathons">Hackathons</a></li>
-          <li><a href="/featured" class="nav-link active" data-route="/featured">Featured</a></li>
-          <li><a href="/contact" class="nav-link" data-route="/contact">Contact</a></li>
+          <li><a href="../index.html" class="nav-link" data-route="/">Home</a></li>
+          <li><a href="../about/index.html" class="nav-link" data-route="/about">About</a></li>
+          <li><a href="../hackathons/index.html" class="nav-link" data-route="/hackathons">Hackathons</a></li>
+          <li><a href="../featured/index.html" class="nav-link active" data-route="/featured">Featured</a></li>
+          <li><a href="../contact/index.html" class="nav-link" data-route="/contact">Contact</a></li>
         </ul>
       </nav>
 
-      <a href="/contact" class="nav-cta" data-route="/contact">Let's Connect</a>
+      <div class="nav-actions">
+        <button id="sound-toggle" class="sound-toggle-btn sound-off" type="button" aria-pressed="false" title="Audio is muted (click to enable)">
+          <div class="sound-wave-icon" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="sound-label">Audio: Off</span>
+        </button>
+
+        <a href="../contact/index.html" class="nav-cta" data-route="/contact">Let's Connect</a>
+      </div>
     </div>
   </header>
 
@@ -57,145 +68,273 @@
     <main class="page-view" role="main">
       
       <header class="page-header">
-        <span class="section-tag violet">Deep-Dive Spotlights</span>
-        <h1 class="page-title">Featured Hackathon Experiences</h1>
+        <span class="section-tag violet">Editorial Spotlights</span>
+        <h1 class="page-title">Featured Experiences</h1>
         <p class="page-subtitle">
-          An in-depth breakdown into the sprint timelines, methodologies, research, slide architectures, and pitching deliverables of my two landmark hackathon experiences.
+          An editorial exploration of two defining hackathon sprints: analyzing real-world problems, collaborating under pressure, and crafting compelling pitch decks.
         </p>
       </header>
 
       <!-- FEATURED EXPERIENCE 01: SMART INDIA HACKATHON -->
-      <section class="featured-experience-block" aria-labelledby="sih-title">
+      <article class="featured-experience-block" aria-labelledby="sih-title">
         <div class="exp-badge-row">
-          <span class="section-tag">National Flagship Initiative</span>
+          <span class="section-tag">Featured Experience 01</span>
           <span class="hack-status-badge completed">Cleared Internal Selection Round</span>
         </div>
 
-        <h2 id="sih-title" class="exp-title">SMART INDIA HACKATHON (SIH)</h2>
+        <h2 id="sih-title" class="exp-title">Smart India Hackathon (SIH)</h2>
         <div class="exp-team-name">Team: Outliers • Newton School of Technology</div>
 
-        <p class="card-desc" style="max-width: 860px; font-size: 1.05rem;">
-          In the internal college selection round for the Smart India Hackathon, our team evaluated problem criteria to formulate a viable, impactful solution. Representing Team Outliers, we successfully cleared the selection round through disciplined research, structured slide design, and clear stage pitching.
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.75; max-width: 860px; margin-bottom: var(--space-xl);">
+          The Smart India Hackathon represents one of the most demanding innovation arenas in India. As part of <strong>Team Outliers</strong>, our team took on the challenge of breaking down a multifaceted problem statement, grounding our thinking in thorough background research, synthesizing our proposed solution into a high-clarity presentation deck, and successfully clearing the internal college selection round at Newton School of Technology.
         </p>
 
-        <!-- Structured Contribution Badges -->
-        <div class="hack-contributions" style="margin-top: var(--space-lg);">
-          <div class="contrib-label">My Documented Contributions</div>
-          <div class="contrib-tags">
-            <span class="contrib-tag highlight">Research</span>
-            <span class="contrib-tag highlight">Problem Understanding</span>
-            <span class="contrib-tag">Solution Exploration</span>
-            <span class="contrib-tag">Ideation</span>
-            <span class="contrib-tag highlight">PPT Preparation</span>
-            <span class="contrib-tag highlight">Presentation Design</span>
-            <span class="contrib-tag highlight">Pitching</span>
-          </div>
-        </div>
-
-        <!-- Experience Timeline -->
-        <div class="exp-process-timeline" style="margin-top: var(--space-xl);">
-          <div class="exp-step-card">
+        <!-- Interactive Phase Navigator -->
+        <div class="sprint-nav-pills" role="tablist" aria-label="SIH Process Phases">
+          <div class="exp-step-card active-step-card" data-exp="sih" data-phase="1" role="tab" tabindex="0">
             <div class="step-num">PHASE 01</div>
-            <h3 class="step-title">Research &amp; Problem Understanding</h3>
-            <p class="step-desc">Deconstructing the official challenge statement, examining user constraints, and evaluating root causes to ensure an accurate problem framing.</p>
+            <div class="step-title">The Challenge</div>
           </div>
-          <div class="exp-step-card">
+          <div class="exp-step-card" data-exp="sih" data-phase="2" role="tab" tabindex="0">
             <div class="step-num">PHASE 02</div>
-            <h3 class="step-title">Solution Exploration &amp; Ideation</h3>
-            <p class="step-desc">Brainstorming multiple potential approaches with teammates, weighing real-world feasibility, and converging on our core concept direction.</p>
+            <div class="step-title">Research &amp; Exploration</div>
           </div>
-          <div class="exp-step-card">
+          <div class="exp-step-card" data-exp="sih" data-phase="3" role="tab" tabindex="0">
             <div class="step-num">PHASE 03</div>
-            <h3 class="step-title">PPT Preparation &amp; Presentation Design</h3>
-            <p class="step-desc">Crafting a coherent, visually refined slide deck that communicated our product thesis, workflow diagrams, and team strengths with clear hierarchy.</p>
+            <div class="step-title">Ideation</div>
           </div>
-          <div class="exp-step-card">
+          <div class="exp-step-card" data-exp="sih" data-phase="4" role="tab" tabindex="0">
             <div class="step-num">PHASE 04</div>
-            <h3 class="step-title">Pitching &amp; Defense</h3>
-            <p class="step-desc">Delivering our stage pitch to faculty evaluators and judges, defending our architectural assumptions and addressing technical queries.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- FEATURED EXPERIENCE 02: HACK-O-WEEN -->
-      <section class="featured-experience-block" aria-labelledby="hackoween-title" style="margin-top: var(--space-3xl); border-color: rgba(0, 212, 177, 0.3);">
-        <div class="exp-badge-row">
-          <span class="section-tag teal">Overnight Hackathon</span>
-          <span class="hack-status-badge completed">Verified Certificate Available</span>
-        </div>
-
-        <h2 id="hackoween-title" class="exp-title">HACK-O-WEEN</h2>
-        <div class="exp-team-name">Team: Odyssey 2.0 • Overnight Sprint</div>
-
-        <p class="card-desc" style="max-width: 860px; font-size: 1.05rem;">
-          Participated in an overnight hackathon sprint testing rapid ideation, stamina, and communication under strict tournament clock constraints. With Team Odyssey 2.0, my efforts centered on late-night research, continuous brainstorming, transforming raw concepts into a sleek presentation deck, and pitching our solution at dawn.
-        </p>
-
-        <!-- Structured Contribution Badges -->
-        <div class="hack-contributions" style="margin-top: var(--space-lg);">
-          <div class="contrib-label">My Documented Contributions</div>
-          <div class="contrib-tags">
-            <span class="contrib-tag highlight" style="border-color: rgba(0, 212, 177, 0.5); color: var(--accent-secondary);">Research</span>
-            <span class="contrib-tag highlight" style="border-color: rgba(0, 212, 177, 0.5); color: var(--accent-secondary);">Brainstorming</span>
-            <span class="contrib-tag">Exploring Possible Solutions</span>
-            <span class="contrib-tag highlight" style="border-color: rgba(0, 212, 177, 0.5); color: var(--accent-secondary);">PPT Preparation</span>
-            <span class="contrib-tag highlight" style="border-color: rgba(0, 212, 177, 0.5); color: var(--accent-secondary);">Presentation Design</span>
-            <span class="contrib-tag highlight" style="border-color: rgba(0, 212, 177, 0.5); color: var(--accent-secondary);">Pitching</span>
+            <div class="step-title">PPT &amp; Pitching</div>
           </div>
         </div>
 
-        <!-- Experience Timeline -->
-        <div class="exp-process-timeline" style="margin-top: var(--space-xl);">
-          <div class="exp-step-card">
-            <div class="step-num" style="color: var(--accent-secondary);">SPRINT 01</div>
-            <h3 class="step-title">Research &amp; Brainstorming</h3>
-            <p class="step-desc">Analyzing the problem parameters in the opening hours of the overnight sprint, filtering ideas quickly, and establishing team consensus.</p>
+        <!-- Dynamic Effort Meter -->
+        <div class="effort-meter-container" aria-hidden="true">
+          <div class="effort-meter-fill" data-exp="sih" style="width: 25%;"></div>
+        </div>
+        <div class="effort-meter-label" data-exp="sih">The Challenge &amp; Understanding • 25% Focus</div>
+        <div class="phase-deliverable-text" data-exp="sih">Deliverable: Problem space deconstruction, user persona mapping &amp; viability analysis</div>
+
+        <!-- Detailed 7-Part Story Chapters -->
+        <div class="story-chapter-grid">
+          
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 01</div>
+            <h3 class="chapter-title">1. The Challenge</h3>
+            <p class="chapter-body">
+              Competing against numerous ambitious student teams within Newton School of Technology for a coveted spot in the official SIH nominations. The challenge required balancing deep domain understanding with rapid execution.
+            </p>
           </div>
-          <div class="exp-step-card">
-            <div class="step-num" style="color: var(--accent-secondary);">SPRINT 02</div>
-            <h3 class="step-title">Exploring Possible Solutions</h3>
-            <p class="step-desc">Evaluating practical user utility, mapping out user journeys, and stress-testing our value proposition against sprint criteria.</p>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 02</div>
+            <h3 class="chapter-title">2. Understanding the Problem</h3>
+            <p class="chapter-body">
+              Rather than jumping immediately into brainstorming generic solutions, I focused on deconstructing the official problem statement to understand root constraints, affected stakeholder groups, and existing bottlenecks.
+            </p>
           </div>
-          <div class="exp-step-card">
-            <div class="step-num" style="color: var(--accent-secondary);">SPRINT 03</div>
-            <h3 class="step-title">PPT Preparation &amp; Design</h3>
-            <p class="step-desc">Developing an aesthetic, high-impact slide presentation through the night, structuring complex thoughts into crisp visual slides.</p>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 03</div>
+            <h3 class="chapter-title">3. Research &amp; Exploration</h3>
+            <p class="chapter-body">
+              Investigating current market approaches, gathering background data, and analyzing why existing tools fall short. This analytical foundation ensured our team's proposal rested on genuine feasibility.
+            </p>
           </div>
-          <div class="exp-step-card">
-            <div class="step-num" style="color: var(--accent-secondary);">SPRINT 04</div>
-            <h3 class="step-title">Pitching</h3>
-            <p class="step-desc">Pitching our completed project to the judging panel in the final tournament evaluation, presenting key findings and answering questions.</p>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 04</div>
+            <h3 class="chapter-title">4. Ideation</h3>
+            <p class="chapter-body">
+              Collaborating in intensive team whiteboard sessions with Team Outliers to brainstorm multiple solution pathways, evaluate technical feasibility, and converge on our primary proposal.
+            </p>
           </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 05</div>
+            <h3 class="chapter-title">5. Presentation &amp; Pitch Prep</h3>
+            <p class="chapter-body">
+              Translating complex ideas into a crisp, persuasive narrative structure. Designing slide visuals, establishing clear typography hierarchy, and timing each segment to stay strictly within presentation limits.
+            </p>
+          </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 06</div>
+            <h3 class="chapter-title">6. My Contribution</h3>
+            <p class="chapter-body">
+              Led research synthesis, problem framing, end-to-end presentation slide design, and co-delivered our stage pitch before the faculty and evaluation jury during the college selection round.
+            </p>
+          </div>
+
+          <div class="story-chapter-card" style="grid-column: 1 / -1;">
+            <div class="chapter-number">Chapter 07</div>
+            <h3 class="chapter-title">7. What I Learned</h3>
+            <p class="chapter-body">
+              Brilliant technical concepts fail if they cannot be communicated with clarity. Clearing the selection round proved that thorough preparation, honest problem understanding, and polished visual storytelling are decisive advantages in high-stakes competition.
+            </p>
+          </div>
+
         </div>
 
         <div style="margin-top: var(--space-xl); display: flex; gap: var(--space-md); flex-wrap: wrap;">
-          <a href="/hackathons" class="btn-primary" data-route="/hackathons">
-            <span>View Hackathon Archive &amp; Certificate</span>
+          <a href="../hackathons/index.html" class="btn-primary" data-route="/hackathons">
+            <span>Explore All Hackathons</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
-      </section>
+      </article>
+
+      <!-- FEATURED EXPERIENCE 02: HACK-O-WEEN -->
+      <article class="featured-experience-block" aria-labelledby="hackoween-title">
+        <div class="exp-badge-row">
+          <span class="section-tag violet">Featured Experience 02</span>
+          <span class="hack-status-badge completed">12-Hour Overnight Sprint • Verified Certificate</span>
+        </div>
+
+        <h2 id="hackoween-title" class="exp-title">Hack-o-Ween Sprint</h2>
+        <div class="exp-team-name">Team: Odyssey 2.0 • ALTA School of Technology NCR / Rishihood</div>
+
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.75; max-width: 860px; margin-bottom: var(--space-xl);">
+          Hack-o-Ween was a high-intensity, 12-hour overnight competition. Operating with <strong>Team Odyssey 2.0</strong>, the sprint tested our adaptability, midnight problem validation, quick decision-making under sleep deprivation, and all-night slide creation to deliver a polished stage pitch at sunrise.
+        </p>
+
+        <!-- Interactive Phase Navigator -->
+        <div class="sprint-nav-pills" role="tablist" aria-label="Hack-o-Ween Process Phases">
+          <div class="exp-step-card active-step-card" data-exp="hackoween" data-phase="1" role="tab" tabindex="0">
+            <div class="step-num">SPRINT 01</div>
+            <div class="step-title">Event Intro &amp; Scoping</div>
+          </div>
+          <div class="exp-step-card" data-exp="hackoween" data-phase="2" role="tab" tabindex="0">
+            <div class="step-num">SPRINT 02</div>
+            <div class="step-title">Brainstorming &amp; Ideas</div>
+          </div>
+          <div class="exp-step-card" data-exp="hackoween" data-phase="3" role="tab" tabindex="0">
+            <div class="step-num">SPRINT 03</div>
+            <div class="step-title">PPT Preparation &amp; Design</div>
+          </div>
+          <div class="exp-step-card" data-exp="hackoween" data-phase="4" role="tab" tabindex="0">
+            <div class="step-num">SPRINT 04</div>
+            <div class="step-title">Pitching &amp; Learnings</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Effort Meter -->
+        <div class="effort-meter-container" aria-hidden="true">
+          <div class="effort-meter-fill" data-exp="hackoween" style="width: 25%;"></div>
+        </div>
+        <div class="effort-meter-label" data-exp="hackoween">Midnight Brainstorming &amp; Scoping • 25% Focus</div>
+        <div class="phase-deliverable-text" data-exp="hackoween">Deliverable: Sprint scoping, rapid theme breakdown &amp; user journey formulation under 12-hour clock</div>
+
+        <!-- Detailed 7-Part Story Chapters -->
+        <div class="story-chapter-grid">
+          
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 01</div>
+            <h3 class="chapter-title">1. Event Introduction</h3>
+            <p class="chapter-body">
+              Kicking off at nightfall, Hack-o-Ween brought together competitive student teams in an electric overnight environment. The countdown clock forced immediate prioritization and disciplined team communication.
+            </p>
+          </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 02</div>
+            <h3 class="chapter-title">2. Brainstorming &amp; Research</h3>
+            <p class="chapter-body">
+              Analyzing the hackathon theme during the midnight hours, conducting rapid desktop research, and brainstorming initial creative angles to separate our concept from common cliches.
+            </p>
+          </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 03</div>
+            <h3 class="chapter-title">3. Idea Exploration</h3>
+            <p class="chapter-body">
+              Filtering ideas for realistic 12-hour feasibility. With Team Odyssey 2.0, we weighed execution scope against presentation impact, arriving at a well-defined product proposal.
+            </p>
+          </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 04</div>
+            <h3 class="chapter-title">4. Presentation Preparation</h3>
+            <p class="chapter-body">
+              Structuring our pitch narrative in the early morning hours, turning scattered sprint findings into cohesive logical points that could be absorbed by judges in under five minutes.
+            </p>
+          </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 05</div>
+            <h3 class="chapter-title">5. PPT Design</h3>
+            <p class="chapter-body">
+              Crafting a visually distinctive, polished slide deck throughout the night. Focused on dark mode aesthetic, high-contrast typography, clear step-by-step diagrams, and zero clutter.
+            </p>
+          </div>
+
+          <div class="story-chapter-card">
+            <div class="chapter-number">Chapter 06</div>
+            <h3 class="chapter-title">6. Pitching</h3>
+            <p class="chapter-body">
+              Delivering our pitch at dawn to the evaluation jury. Kept our delivery energetic, concise, and focused on practical utility, answering jury inquiries with direct reasoning.
+            </p>
+          </div>
+
+          <div class="story-chapter-card" style="grid-column: 1 / -1;">
+            <div class="chapter-number">Chapter 07</div>
+            <h3 class="chapter-title">7. Key Learnings</h3>
+            <p class="chapter-body">
+              Overnight hackathons build mental resilience and test team dynamics under sleep deprivation. I learned how to maintain calm focus, articulate design decisions swiftly, and collaborate seamlessly through the night.
+            </p>
+          </div>
+
+        </div>
+
+        <div style="margin-top: var(--space-xl); display: flex; gap: var(--space-md); flex-wrap: wrap;">
+          <a href="../hackathons/index.html" class="btn-primary" data-route="/hackathons">
+            <span>Inspect Verified Certificate</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
 
     </main>
-
-    <!-- Floating Back to Top Button -->
-    <button id="back-to-top" aria-label="Back to top">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
-    </button>
 
     <!-- Global Footer -->
     <footer class="site-footer" role="contentinfo">
       <div class="footer-content">
-        <p class="footer-text">© 2026 Priyanshi • Designed &amp; Developed with Purpose</p>
-        <span class="footer-status">B.Tech CSE (AI) • Newton School of Technology</span>
+        <div class="footer-top-row">
+          <div>
+            <div class="footer-brand">Priyanshi</div>
+            <div class="footer-role">Student | CS (AI) | Technology Enthusiast</div>
+          </div>
+          <ul class="footer-links">
+            <li><a href="../index.html" data-route="/">Home</a></li>
+            <li><a href="../about/index.html" data-route="/about">About</a></li>
+            <li><a href="../hackathons/index.html" data-route="/hackathons">Hackathons</a></li>
+            <li><a href="../featured/index.html" data-route="/featured">Featured</a></li>
+            <li><a href="../contact/index.html" data-route="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom-row">
+          <p>© <span class="current-year">2026</span> Priyanshi • Designed &amp; Developed with Purpose</p>
+          <div class="footer-social-links">
+            <a href="https://www.linkedin.com/in/priyanshi-7822a9423/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/Priyanshi-builder" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
       </div>
     </footer>
   </div>
 
-  <!-- Scripts -->
-  <script src="/assets/js/webgl-scene.js"></script>
-  <script src="/assets/js/home-3d.js"></script>
-  <script src="/assets/js/modal-certificate.js"></script>
-  <script src="/assets/js/app.js"></script>
+  <!-- Three.js (WebGL 3D Engine with native fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Application Scripts -->
+  <script src="../assets/js/webgl-scene.js"></script>
+  <script src="../assets/js/home-3d.js"></script>
+  <script src="../assets/js/sound.js"></script>
+  <script src="../assets/js/cursor.js"></script>
+  <script src="../assets/js/scroll-animations.js"></script>
+  <script src="../assets/js/page-interactions.js"></script>
+  <script src="../assets/js/modal-certificate.js"></script>
+  <script src="../assets/js/app.js"></script>
 </body>
 </html>

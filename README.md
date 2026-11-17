@@ -2,37 +2,67 @@
 
 An extraordinary, high-performance personal portfolio website for **Priyanshi**, first-year B.Tech Computer Science & Engineering (AI) student at **Newton School of Technology, Rishihood University** (2026 Batch).
 
-Combining minimal typography, futuristic aesthetics, interactive WebGL 3D spatial environments, kinetic typography, and authentic verified hackathon credentials.
+Combining minimal typography, futuristic aesthetics, interactive Three.js & WebGL 3D spatial environments, custom interactive cursor, Web Audio API synthesizer, kinetic typography, and authentic verified hackathon credentials.
 
 ---
 
 ## 🎨 Visual Design System & Identity
 
-- **Design Philosophy:** Modern Hybrid — Minimal + Futuristic + Creative + Immersive 3D
+- **Design Philosophy:** Modern Editorial Hybrid — Minimalist + Futuristic + Creative + Immersive 3D
 - **Color Palette:**
   - `Background`: `#0D0F14` (Deep obsidian void)
   - `Surface`: `#171A21` (Refined frosted slate)
-  - `Primary Text`: `#E8EAF0` (High contrast crisp white)
-  - `Secondary Text`: `#A5ACC0` (Subtle balanced slate)
-  - `Primary Accent`: `#6C63FF` (Electric Violet — representing intelligence & ambition)
-  - `Secondary Accent`: `#00D4B1` (Luminous Teal — representing vitality, growth & clarity)
+  - `Primary Text`: `#E8EAF0` (High contrast platinum white)
+  - `Secondary Text`: `#9DA3B4` (Subtle balanced slate)
+  - `Primary Accent`: `#6C63FF` (Electric Violet — representing intelligence, ambition & innovation)
+  - `Secondary Accent`: `#00D4B1` (Luminous Teal — representing vitality, growth, clarity & precision)
 - **Typography:**
-  - Headings: `Space Grotesk` (Geometric, contemporary)
-  - Body & UI: `Plus Jakarta Sans` (Clean, legible, modern human-centric)
+  - Headings: `Space Grotesk` (Geometric, contemporary, bold display)
+  - Body & UI: `Plus Jakarta Sans` (Clean, highly readable, modern human-centric)
   - Monospace / Micro-labels: `JetBrains Mono`
-- **Lighting & Depth:** Specular glare sheen, CSS 3D perspective tilts, multi-layer Z-axis orbital tags, and custom 3D octahedra canvas projections.
+- **Lighting & Depth:** Three.js point lights in violet and teal that track the pointer, 3D perspective tilt on the portrait, layered depth translation, and particle starfield.
 
 ---
 
-## 🏛️ Website Architecture (5 Main Pages)
+## 🏛️ Website Architecture (5 Distinct Pages)
 
 | Page | URL Path | Description & Interactions |
 |---|---|---|
-| **01. Home** | `/` (`index.html`) | 3D perspective hero portrait with mouse parallax, 9 interactive kinetic keywords (Technology, AI, Creativity, Business, Curiosity, Exploration, Learning, Building, Problem-Solving), and intro statement. |
-| **02. About Me** | `/about` (`about/index.html`) | Academic background at Newton School of Technology, 7 core personality traits, 6 active growth areas, full honest technical baseline, creative interests, extracurriculars, and the 4-stage Learning Philosophy Loop (`Learn → Apply → Experiment → Grow`). |
-| **03. Hackathon Journey** | `/hackathons` (`hackathons/index.html`) | Interactive dual archive: (A) 3 Completed hackathons (SIH College Finalist, Scratchathon, Hack-o-Ween) with accessible high-resolution certificate inspection modal + zoom; (B) 3 Upcoming registered hackathons; and breakdown of contributions across research, deck design, and pitching. |
-| **04. Featured Experiences** | `/featured` (`featured/index.html`) | Deep-dive case studies into **Smart India Hackathon** (Team Outliers) and **Hack-o-Ween** (Team Odyssey 2.0 12-hour overnight sprint), complete with effort allocation meters and 4-phase sprint timelines. |
-| **05. Contact / Let's Connect** | `/contact` (`contact/index.html`) | Verified connection channels: direct links & 1-click clipboard copy buttons for LinkedIn (`in/priyanshi-7822a9423`) and GitHub (`github.com/Priyanshi-builder`), closing manifesto, and rotating 3D spatial geometry widget. |
+| **01. Home** | `/` (`index.html`) | 3D perspective hero portrait with mouse parallax, 10 interactive floating keywords (`AI`, `Technology`, `Creativity`, `Innovation`, `Business`, `Curiosity`, `Design`, `Learning`, `Problem Solving`, `Building`), instant insight drawer, and scroll indicator. |
+| **02. About Me** | `/about` (`about/index.html`) | Structured into 5 exact sections: Section A (Introduction & personal brand), Section B (Journey timeline), Section C (6 exploration cards: AI, Software Dev, Business, Finance, UI/UX, Problem Solving), Section D (Honest baseline skills), Section E (Beyond technology). |
+| **03. Hackathon Journey** | `/hackathons` (`hackathons/index.html`) | Interactive filter (All 6 / Completed 3 / Upcoming 3), completed events (SIH College Finalist with Team Outliers, Scratchathon, Hack-o-Ween with Team Odyssey 2.0), interactive certificate viewer modal with zoom, and upcoming registered events (Prasunex Innovathon 2026, CodeZen India 2026, VOYAGEHACK 4.0). |
+| **04. Featured Experiences** | `/featured` (`featured/index.html`) | Editorial deep-dives into **Smart India Hackathon** and **Hack-o-Ween 12-hour overnight sprint**, complete with 7-chapter storytelling, interactive phase navigators, effort allocation meters, and deliverables. |
+| **05. Contact / Let's Connect** | `/contact` (`contact/index.html`) | Verified channels: direct links & 1-click clipboard copy buttons for LinkedIn (`in/priyanshi-7822a9423`) and GitHub (`github.com/Priyanshi-builder`), interactive 3D quantum gyroscope, and closing manifesto. |
+
+---
+
+## 🚀 Advanced Interaction System
+
+1. **Custom Interactive Cursor (`cursor.js`)**:
+   - Minimal dot + trailing lerp ring.
+   - Magnetic pull toward buttons, pills, links, cards.
+   - Context badges: "Explore", "View", "Open", "Copy", "Audio", "Zoom".
+   - Auto-disabled on touch devices (`pointer: coarse`).
+   - Respects `prefers-reduced-motion`.
+
+2. **3D WebGL Spatial Background (`webgl-scene.js`)**:
+   - Three.js 3D scene with 300+ depth particles, rotating geometric crystals (octahedrons, icosahedrons, tori), and mouse-following violet & teal point lights.
+   - Camera position smoothly glides when navigating between pages.
+   - Resilient standalone 2D/3D perspective fallback if Three.js is unavailable or offline.
+
+3. **Web Audio Sound Synthesizer (`sound.js`)**:
+   - Native Web Audio API synthesizer (zero external audio files).
+   - Muted by default. User-controlled toggle button in navbar.
+   - Gentle, low-volume harmonic frequencies for clicks, hovers, modal open/close, and unmuting welcome chord.
+
+4. **Cinematic SPA Transitions (`app.js`)**:
+   - Smooth exit/enter transitions between routes without page reloads.
+   - Updates document title and browser history.
+   - Works seamlessly with direct URL visits.
+
+5. **Certificate Inspection Modal (`modal-certificate.js`)**:
+   - High-definition image inspection of authentic Scratchathon and Hack-o-Ween certificates.
+   - Zoom toggle (1x / 1.45x) and keyboard accessibility (Esc to close).
 
 ---
 
@@ -47,9 +77,6 @@ priyanshi-portfolio/
 │   │   │   ├── priyanshi-portrait.jpg
 │   │   │   ├── certificate-scratchathon.jpg
 │   │   │   └── certificate-hackoween.jpg
-│   │   └── certificates/                 # Certificate duplicates for direct linking
-│   │       ├── certificate-scratchathon.jpg
-│   │       └── certificate-hackoween.jpg
 │   └── favicon.svg                       # High-res SVG monogram icon
 │
 ├── about/
@@ -69,9 +96,13 @@ priyanshi-portfolio/
 │   │   └── main.css                      # Unified design system & responsive styling
 │   ├── js/
 │   │   ├── app.js                        # Client-side router, scroll effects & clipboard
-│   │   ├── webgl-scene.js                # Persistent 3D polyhedra & particle background
-│   │   ├── home-3d.js                    # 3D portrait tilt & kinetic keyword interactions
-│   │   └── modal-certificate.js          # Accessible certificate viewer with zoom & Escape key
+│   │   ├── cursor.js                     # Custom interactive magnetic cursor
+│   │   ├── home-3d.js                    # 3D portrait tilt & floating orbiting keywords
+│   │   ├── modal-certificate.js          # Accessible certificate viewer with zoom
+│   │   ├── page-interactions.js          # Distinct page-specific interactive engines
+│   │   ├── scroll-animations.js          # IntersectionObserver scroll reveal engine
+│   │   ├── sound.js                      # Web Audio API sound synthesizer (muted by default)
+│   │   └── webgl-scene.js                # Three.js 3D scene & spatial perspective fallback
 │   └── images/
 │       ├── priyanshi-portrait.jpg        # Authentic photograph
 │       ├── certificate-scratchathon.jpg  # Official Scratchathon certificate
@@ -79,7 +110,7 @@ priyanshi-portfolio/
 │
 ├── index.html                            # Page 01: Home
 ├── package.json                          # Standard scripts and metadata
-├── vercel.json                           # Vercel routing, clean URLs & cache headers
+├── vercel.json                           # Clean URLs & static headers
 ├── .gitignore                            # Clean Git repository configuration
 ├── favicon.svg                           # Root favicon
 └── README.md                             # Documentation & Deployment Guide
@@ -87,11 +118,11 @@ priyanshi-portfolio/
 
 ---
 
-## ⚡ Local Development & Preview
+## ⚡ Local Preview
 
-This project is built using modern standards (HTML5 semantic markup, CSS3 custom properties, ES6+ JavaScript, Canvas 2D/3D math) requiring **zero heavy build tools or npm dependencies**.
+This website is built with clean standards requiring **zero heavy build tools or npm dependencies**.
 
-### Option A: Using Python (Recommended)
+### Option A: Using Python
 1. Open terminal inside the project directory:
    ```bash
    cd /Users/priyanshi/.gemini/antigravity/scratch/priyanshi-portfolio
@@ -100,70 +131,7 @@ This project is built using modern standards (HTML5 semantic markup, CSS3 custom
    ```bash
    python3 -m http.server 3000
    ```
-3. Open your browser at:
-   ```
-   http://localhost:3000
-   ```
+3. Open `http://localhost:3000` in your browser.
 
-### Option B: Using VS Code Live Server
-1. Open this folder in VS Code (`File > Open Folder...`).
-2. Right-click on `index.html` and click **"Open with Live Server"**.
-
----
-
-## 🚀 Step-by-Step Deployment Guide (GitHub → Vercel)
-
-Follow these exact steps to take your portfolio live on the web:
-
-### STEP 1: Open the Project in VS Code
-Open VS Code, go to `File > Open Folder...`, and select:
-`/Users/priyanshi/.gemini/antigravity/scratch/priyanshi-portfolio`
-
-### STEP 2: Open the Integrated Terminal
-In VS Code, press ``Ctrl + ` `` (or `Terminal > New Terminal`).
-
-### STEP 3: Stage and Commit the Files
-The Git repository is already initialized. Run:
-```bash
-git add .
-git commit -m "feat: complete premium 3D personal portfolio"
-```
-
-### STEP 4: Create a New Repository on GitHub
-1. Go to [GitHub.com/new](https://github.com/new).
-2. Set **Repository name** to `portfolio` (or `priyanshi-portfolio`).
-3. Keep it **Public**.
-4. Leave "Add a README file" **unchecked** (we already have one).
-5. Click **Create repository**.
-
-### STEP 5: Push Your Code to GitHub
-Copy the commands shown on GitHub (replacing with your repository URL):
-```bash
-git remote add origin https://github.com/Priyanshi-builder/portfolio.git
-git branch -M main
-git push -u origin main
-```
-
-### STEP 6: Import into Vercel
-1. Go to [Vercel.com](https://vercel.com) and log in (or sign in with your GitHub account).
-2. Click **"Add New..." > "Project"**.
-3. Select your GitHub repository: `portfolio` (or `priyanshi-portfolio`).
-4. In the Project Configuration:
-   - **Framework Preset:** `Other` (Static HTML)
-   - **Root Directory:** `./`
-   - **Build Command:** Leave blank (or `npm run build`)
-   - **Output Directory:** Leave blank (root serves directly)
-5. Click **Deploy**.
-
-### STEP 7: Verify Live Website
-In less than 30 seconds, Vercel will provide your live URL (e.g., `https://portfolio-priyanshi.vercel.app`).
-Visit the link on your laptop and phone to enjoy your new 3D portfolio!
-
----
-
-## ♿ Accessibility & Performance Highlights
-
-- **Reduced Motion:** Fully honors `prefers-reduced-motion: reduce`. Disables 3D tilt, camera interpolation, and particle movements automatically.
-- **Battery & CPU conscious:** WebGL background dynamically throttles when tab is unfocused (`document.visibilitychange`).
-- **Keyboard Navigation:** Full focus outlines, `Escape` key closes modals, and `Enter`/`Space` activates kinetic keywords.
-- **Responsive:** Designed for mobile (<480px), tablet (<768px), laptop (<1200px), and ultrawide desktop monitors.
+### Option B: Direct File Inspection
+You can also open `index.html`, `about/index.html`, `hackathons/index.html`, `featured/index.html`, and `contact/index.html` directly in any modern browser.

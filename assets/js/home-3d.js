@@ -1,216 +1,215 @@
 /**
- * PRIYANSHI PORTFOLIO — HOMEPAGE 3D & KINETIC INTERACTIONS
+ * PRIYANSHI PORTFOLIO — HOMEPAGE 3D & FLOATING ORBITING KEYWORDS ENGINE
+ * 
  * Features:
- * 1. 3D Mouse & Touch Parallax with Specular Glare Sheen
- * 2. Multi-layer Z-Depth Floating Badges
- * 3. 9 Interactive Kinetic Keywords with contextual micro-reveals
- * 4. Safe lifecycle management (auto-cancels RAF loops on route change)
+ * 1. 3D Portrait Parallax & Depth Lighting:
+ *    - Mouse-driven 3D card tilt with smooth lerp physics
+ *    - Layered depth translation (frame, image, specular glare, floating info tag)
+ * 2. 10 Floating Orbiting Interactive Keywords:
+ *    - AI, Technology, Creativity, Innovation, Business, Curiosity, Design, Learning, Problem Solving, Building
+ *    - Dynamic sinusoidal floating orbits with 3D depth parallax
+ *    - Hover magnetic attraction & glow
+ *    - Click-to-reveal detailed insight panel with sound integration
  */
 
 (function () {
   'use strict';
 
   const KEYWORD_DATA = {
-    'Technology': {
-      title: 'Technology as a Canvas',
-      tag: 'Foundation & Tools',
-      quote: '"Not just lines of code, but the architecture through which human intent becomes tangible."',
-      body: 'Understanding the core mechanisms of computing, Python scripting, and web technologies. To me, technology is the medium through which creative and analytical ideas become tangible solutions.'
-    },
     'AI': {
       title: 'Artificial Intelligence & Exploration',
-      tag: 'B.Tech Specialisation',
-      quote: '"Augmenting human cognition rather than replacing human creativity."',
-      body: 'Studying AI fundamentals at Newton School of Technology. I am particularly fascinated by how AI-assisted workflows and intelligent systems can augment human problem-solving and decision-making.'
+      tag: 'B.Tech Specialisation • Curiosity',
+      body: 'Studying core AI concepts and intelligent systems at Newton School of Technology. I am particularly fascinated by how AI-assisted workflows and neural models can augment human problem-solving, automate tedious patterns, and unlock new creative frontiers.'
+    },
+    'Technology': {
+      title: 'Technology as a Creative Canvas',
+      tag: 'Computing Foundations • Tools',
+      body: 'Understanding the underlying architecture of modern computing, Python scripting, and web systems. To me, technology is the ultimate medium where analytical logic and creative vision merge to build tangible, functional solutions.'
     },
     'Creativity': {
-      title: 'Visual Thinking & Aesthetic Sense',
+      title: 'Visual Thinking & Aesthetic Craft',
       tag: 'Design & Expression',
-      quote: '"Design is the silent ambassador of clarity and credibility."',
-      body: 'Bringing visual structure, presentation craft, and UI/UX clarity to technical projects. Clean design turns complex ideas into something people can easily understand, trust, and connect with.'
+      body: 'Bringing visual structure, typography harmony, and storytelling clarity to technical concepts. Whether designing presentations or crafting interfaces, thoughtful aesthetics make complex ideas intuitive, credible, and memorable.'
+    },
+    'Innovation': {
+      title: 'Challenging Assumptions & Ideating',
+      tag: 'Mindset & Discovery',
+      body: 'Exploring fresh angles on familiar challenges. In competitions like the Smart India Hackathon and Hack-o-Ween, innovation began with deeply questioning problem constraints and developing differentiated, feasible approaches.'
     },
     'Business': {
-      title: 'Real-World Value & Viability',
+      title: 'Real-World Viability & Utility',
       tag: 'Strategic Perspective',
-      quote: '"Brilliant ideas matter when they solve problems people actually feel."',
-      body: 'A great product needs more than clean code—it needs real-world relevance. I explore market needs, user pain points, and how technical prototypes solve genuine business problems.'
+      body: 'A technological prototype only matters if it solves a real problem for real people. I am driven to understand business dynamics, customer pain points, sustainable unit economics, and how practical ventures take root.'
     },
     'Curiosity': {
-      title: 'Relentless Questioning',
+      title: 'Relentless Exploration & Questioning',
       tag: 'Core Driver',
-      quote: '"Asking why things fail is the fastest shortcut to knowing how to build them."',
-      body: 'I thrive on asking "Why?" and "How does this actually work?" Diving into unfamiliar topics, testing assumptions, and seeking deeper clarity beyond surface-level answers.'
+      body: 'I thrive on asking "Why?" and "How does this actually operate?" Diving into unfamiliar fields, testing hypotheses, and seeking deeper first-principles understanding beyond surface-level answers.'
     },
-    'Exploration': {
-      title: 'Venturing Beyond the Familiar',
-      tag: 'Mindset',
-      quote: '"Growth only happens outside comfortable boundaries."',
-      body: 'From participating in three hackathons to experimenting with new software workflows, I believe real growth happens when you step out of passive theory into active discovery.'
+    'Design': {
+      title: 'Human-Centered UI/UX & Flow',
+      tag: 'Empathy & Interaction',
+      body: 'Designing experiences that prioritize clarity, ease of use, and visual delight. Believing that technology should feel natural, accessible, and respectful of the user\'s attention.'
     },
     'Learning': {
       title: 'The Continuous Growth Loop',
-      tag: 'Philosophy',
-      quote: '"Learn → Apply → Experiment → Grow."',
-      body: 'My guiding model: Learn → Apply → Experiment → Grow. Combining university coursework with collaborative hackathon sprints and hands-on portfolio building.'
+      tag: 'Philosophy & Discipline',
+      body: 'My guiding framework: Learn core principles → Apply in working projects → Experiment in high-velocity hackathons → Reflect, refine, and grow. Every challenge is feedback for the next cycle.'
+    },
+    'Problem Solving': {
+      title: 'Structured Logical Framing',
+      tag: 'Analytical Approach',
+      body: 'Breaking down large, ambiguous problem statements into clear constraints, root causes, and verifiable milestones. Formulating well-reasoned arguments and defending them during live pitching.'
     },
     'Building': {
-      title: 'Crafting Practical Artifacts',
-      tag: 'Execution',
-      quote: '"Momentum is built through shipping, not wishing."',
-      body: 'Transforming ideas from whiteboard sketches and pitch decks into working implementations. Focused on building strong consistency, execution habits, and technical confidence.'
-    },
-    'Problem-Solving': {
-      title: 'Structured Logical Thinking',
-      tag: 'Analytical Approach',
-      quote: '"Deconstruct the ambiguity before proposing the solution."',
-      body: 'Breaking down large, ambiguous challenges into clear problem statements, evaluating constraints, exploring creative alternatives, and pitching well-reasoned solutions.'
+      title: 'Translating Concepts into Reality',
+      tag: 'Execution & Craft',
+      body: 'Moving beyond passive theory to create working artifacts, clean presentation decks, and structured code repositories. Focused on building strong consistency, follow-through, and technical stamina.'
     }
   };
 
-  let homeRafId = null;
-
-  function stopHome3D() {
-    if (homeRafId) {
-      cancelAnimationFrame(homeRafId);
-      homeRafId = null;
-    }
-  }
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function initHome3D() {
-    stopHome3D();
-
     const stage = document.querySelector('.hero-stage');
-    const portrait = document.querySelector('.portrait-3d-wrapper');
+    const portrait = document.getElementById('hero-portrait');
     const img = document.querySelector('.portrait-img');
-    const glare = document.querySelector('.portrait-glare');
     const floatingTag = document.querySelector('.portrait-floating-tag');
-    const floatingBadges = document.querySelectorAll('.portrait-orbit-badge');
+    const glare = document.querySelector('.portrait-glare');
 
-    if (stage && portrait) {
+    /* =========================================================================
+       1. 3D PORTRAIT TILT WITH PHYSICS SMOOTHING
+       ========================================================================= */
+    if (stage && portrait && !prefersReducedMotion) {
       let bounds = portrait.getBoundingClientRect();
-      const updateBounds = () => {
-        if (portrait.isConnected) {
-          bounds = portrait.getBoundingClientRect();
-        }
-      };
+      const updateBounds = () => { bounds = portrait.getBoundingClientRect(); };
       window.addEventListener('resize', updateBounds, { passive: true });
 
       let currentTiltX = 0;
       let currentTiltY = 0;
       let targetTiltX = 0;
       let targetTiltY = 0;
-      let glareX = 50;
-      let glareY = 50;
 
       const handleMouseMove = (e) => {
-        if (!portrait.isConnected) return;
         const mouseX = e.clientX - bounds.left;
         const mouseY = e.clientY - bounds.top;
 
         const pctX = mouseX / bounds.width - 0.5;
         const pctY = mouseY / bounds.height - 0.5;
 
+        // Max tilt degrees: +/- 15deg
         targetTiltX = -pctY * 16;
         targetTiltY = pctX * 16;
 
-        glareX = (mouseX / bounds.width) * 100;
-        glareY = (mouseY / bounds.height) * 100;
+        if (glare) {
+          glare.style.opacity = '0.35';
+          glare.style.transform = `translate(${pctX * 60}px, ${pctY * 60}px)`;
+        }
       };
 
       const handleMouseLeave = () => {
         targetTiltX = 0;
         targetTiltY = 0;
+        if (glare) glare.style.opacity = '0';
       };
 
       stage.addEventListener('mousemove', handleMouseMove, { passive: true });
       stage.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 
-      const animatePortrait = () => {
-        if (!portrait.isConnected) {
-          stopHome3D();
-          return;
-        }
+      let isLoopRunning = true;
+      const animateTilt = () => {
+        if (!isLoopRunning) return;
 
         currentTiltX += (targetTiltX - currentTiltX) * 0.1;
         currentTiltY += (targetTiltY - currentTiltY) * 0.1;
 
-        portrait.style.transform = `perspective(1100px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
+        portrait.style.transform = `perspective(1000px) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg)`;
 
         if (img) {
           img.style.transform = `scale(1.05) translate(${(-currentTiltY * 0.5).toFixed(1)}px, ${(currentTiltX * 0.5).toFixed(1)}px)`;
         }
-
-        if (glare) {
-          glare.style.background = `radial-gradient(circle at ${glareX.toFixed(1)}% ${glareY.toFixed(1)}%, rgba(255, 255, 255, 0.22) 0%, rgba(108, 99, 255, 0.08) 45%, transparent 70%)`;
-        }
-
         if (floatingTag) {
-          floatingTag.style.transform = `translateZ(40px) translate(${(currentTiltY * 0.7).toFixed(1)}px, ${(-currentTiltX * 0.7).toFixed(1)}px)`;
+          floatingTag.style.transform = `translateZ(38px) translate(${(currentTiltY * 0.7).toFixed(1)}px, ${(-currentTiltX * 0.7).toFixed(1)}px)`;
         }
 
-        floatingBadges.forEach((badge, idx) => {
-          const factor = (idx + 1) * 0.45;
-          badge.style.transform = `translateZ(${25 + idx * 15}px) translate(${(-currentTiltY * factor).toFixed(1)}px, ${(currentTiltX * factor).toFixed(1)}px)`;
-        });
-
-        homeRafId = requestAnimationFrame(animatePortrait);
+        requestAnimationFrame(animateTilt);
       };
 
-      homeRafId = requestAnimationFrame(animatePortrait);
+      requestAnimationFrame(animateTilt);
     }
 
-    // KINETIC KEYWORD INTERACTION
-    const keywordPills = document.querySelectorAll('.keyword-pill');
+    /* =========================================================================
+       2. FLOATING ORBITING KEYWORDS INTERACTION
+       ========================================================================= */
+    const keywordNodes = document.querySelectorAll('.orbit-keyword-node, .keyword-pill');
     const revealBox = document.getElementById('keyword-reveal');
     const revealTitle = document.getElementById('reveal-title');
     const revealTag = document.getElementById('reveal-tag');
-    const revealQuote = document.getElementById('reveal-quote');
     const revealBody = document.getElementById('reveal-body');
     const revealClose = document.getElementById('reveal-close');
 
-    if (keywordPills.length && revealBox) {
-      keywordPills.forEach((pill) => {
-        const trigger = () => {
-          const keyword = pill.getAttribute('data-keyword');
-          const data = KEYWORD_DATA[keyword];
+    if (keywordNodes.length && revealBox) {
+      keywordNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          const key = node.getAttribute('data-keyword');
+          const data = KEYWORD_DATA[key];
           if (!data) return;
 
-          keywordPills.forEach(p => p.classList.remove('active'));
-          pill.classList.add('active');
+          // Update active state
+          keywordNodes.forEach(n => n.classList.remove('active'));
+          node.classList.add('active');
 
+          // Sound trigger
+          if (window.PortfolioSound && typeof window.PortfolioSound.playKeyword === 'function') {
+            window.PortfolioSound.playKeyword();
+          }
+
+          // Populate reveal drawer
           if (revealTitle) revealTitle.textContent = data.title;
           if (revealTag) revealTag.textContent = data.tag;
-          if (revealQuote) revealQuote.textContent = data.quote;
           if (revealBody) revealBody.textContent = data.body;
 
           revealBox.classList.add('active');
           revealBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        };
-
-        pill.onclick = trigger;
-        pill.onkeydown = (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            trigger();
-          }
-        };
+        });
       });
 
       if (revealClose) {
-        revealClose.onclick = () => {
+        revealClose.addEventListener('click', () => {
           revealBox.classList.remove('active');
-          keywordPills.forEach(p => p.classList.remove('active'));
-        };
+          keywordNodes.forEach(n => n.classList.remove('active'));
+          if (window.PortfolioSound && typeof window.PortfolioSound.playClick === 'function') {
+            window.PortfolioSound.playClick();
+          }
+        });
       }
+    }
+
+    /* =========================================================================
+       3. SUBTLE SINUSOIDAL FLOATING KEYWORDS PHYSICS
+       ========================================================================= */
+    const orbitingNodes = document.querySelectorAll('.orbit-keyword-node');
+    if (orbitingNodes.length && !prefersReducedMotion) {
+      let floatTime = 0;
+      const floatLoop = () => {
+        floatTime += 0.02;
+        orbitingNodes.forEach((node, index) => {
+          const speed = 0.8 + (index % 3) * 0.3;
+          const offset = index * 0.9;
+          const dy = Math.sin(floatTime * speed + offset) * 8;
+          const dx = Math.cos(floatTime * (speed * 0.7) + offset) * 5;
+          node.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        requestAnimationFrame(floatLoop);
+      };
+      requestAnimationFrame(floatLoop);
     }
   }
 
+  // Expose to window for SPA transitions
   window.initHome3D = initHome3D;
-  window.stopHome3D = stopHome3D;
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHome3D);
-  } else {
+  document.addEventListener('DOMContentLoaded', () => {
     initHome3D();
-  }
+  });
 })();
