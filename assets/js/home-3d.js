@@ -116,9 +116,8 @@
       stage.addEventListener('mousemove', handleMouseMove, { passive: true });
       stage.addEventListener('mouseleave', handleMouseLeave, { passive: true });
 
-      let isLoopRunning = true;
       const animateTilt = () => {
-        if (!isLoopRunning) return;
+        if (!portrait.isConnected) return; // page was swapped out
 
         currentTiltX += (targetTiltX - currentTiltX) * 0.1;
         currentTiltY += (targetTiltY - currentTiltY) * 0.1;

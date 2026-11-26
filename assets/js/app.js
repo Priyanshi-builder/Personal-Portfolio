@@ -32,6 +32,7 @@
       this.bindScrollEffects();
       this.bindCopyButtons();
       this.updateDynamicYear();
+      this.normalizeRouteLinks();
       this.updateActiveNavLink(window.location.pathname);
 
       // Listen for browser forward/backward buttons on HTTP
@@ -40,6 +41,14 @@
           this.loadRoute(window.location.pathname, false);
         });
       }
+    }
+
+    // Relative hrefs break once pushState changes the URL, so use absolute routes over HTTP
+    normalizeRouteLinks() {
+      if (isFileProtocol) return;
+      document.querySelectorAll('a[data-route]').forEach((link) => {
+        link.setAttribute('href', link.getAttribute('data-route'));
+      });
     }
 
     updateDynamicYear() {
@@ -175,6 +184,12 @@
           this.contentContainer.appendChild(newMain);
         }
 
+        // Dialogs live outside <main>, so swap them in separately
+        document.getElementById('cert-modal')?.remove();
+        const newModal = doc.getElementById('cert-modal');
+        if (newModal) this.contentContainer.appendChild(newModal);
+        document.body.style.overflow = '';
+
         // Update URL & History
         if (updateHistory) {
           window.history.pushState({}, '', path);
@@ -192,6 +207,7 @@
         // Update Nav Active State
         this.updateActiveNavLink(path);
         this.updateDynamicYear();
+        this.normalizeRouteLinks();
 
         // Scroll to top instantly
         window.scrollTo({ top: 0, behavior: 'instant' });
